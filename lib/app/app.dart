@@ -1,0 +1,12 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:tax_relief/app/features/onboarding/views/onboarding_splash_view.dart';
+import 'package:tax_relief/app/features/onboarding/views/splash_view.dart';
+
+class TaxRelief extends StatelessWidget {
+  const TaxRelief({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: OnboardingSplashView());
+  }
+}
