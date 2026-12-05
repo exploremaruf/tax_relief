@@ -32,7 +32,7 @@ class OnboardingSplashView extends StatelessWidget {
                     width: 352,
                     height: 227.8,
                   ),
-                  SizedBox(height: 24),
+                  SizedBox(height: 54),
                   Text(
                     'Take a breath.\n You\'re in a safe space.',
                     style: GoogleFonts.playfairDisplay(
