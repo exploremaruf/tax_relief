@@ -1,7 +1,9 @@
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tax_relief/app/core/constants/app_colors.dart';
 import 'package:tax_relief/app/core/constants/image_strings.dart';
+import 'package:tax_relief/app/features/auth/login_view.dart';
 
 class OnboardingSplashView extends StatelessWidget {
   const OnboardingSplashView({super.key});
@@ -16,6 +18,10 @@ class OnboardingSplashView extends StatelessWidget {
           image: DecorationImage(
             image: AssetImage(AppImages.onboadringBg),
             fit: BoxFit.cover,
+            colorFilter: ColorFilter.mode(
+              Colors.white.withOpacity(0.6),
+              BlendMode.lighten,
+            ),
           ),
         ),
         child: Center(
@@ -59,7 +65,9 @@ class OnboardingSplashView extends StatelessWidget {
                       backgroundColor: AppColors.buttonPrimary,
                       foregroundColor: AppColors.buttonText,
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      Get.off(LoginView());
+                    },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

@@ -25,7 +25,7 @@ class AppColors {
   static const Color textHint = Color(0xFF93979F);
   static const Color textDisabled = Color(0xFF8F8F8F);
   static const Color textOnDark = Color(0xFFFFFFFF);
-  static const Color textLink = Color(0xFF168CB2);
+  static const Color textLink = Color(0xFF4255E2);
 
   // ───────── Background & Surface ─────────
   static const Color background = Color(0xFFFFFFFF);
