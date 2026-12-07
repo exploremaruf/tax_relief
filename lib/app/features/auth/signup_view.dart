@@ -4,6 +4,7 @@ import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:tax_relief/app/core/constants/app_colors.dart';
 import 'package:tax_relief/app/core/constants/image_strings.dart';
 import 'package:tax_relief/app/features/auth/login_view.dart';
+import 'package:tax_relief/app/features/auth/verify_email_view.dart';
 import 'package:tax_relief/app/shared/widgets/custom_phone_number_field.dart';
 import 'package:tax_relief/app/shared/widgets/custom_text_field.dart';
 
@@ -91,7 +92,7 @@ class _SignUpViewState extends State<SignUpView> {
                     foregroundColor: AppColors.buttonText,
                   ),
                   onPressed: () {
-                    Get.off(SignUpView());
+                    Get.to(VerifyEmailView());
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
