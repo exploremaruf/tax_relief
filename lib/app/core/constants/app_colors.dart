@@ -13,6 +13,7 @@ class AppColors {
     0xFF82E0F4,
   ); // sky blue (top of gradient)
   static const Color primarySurface = Color(0xFFE1F6F6); // splash / soft tint
+  static const Color primaryContainerBg = Color(0xFFE6F8FC); // container background
 
   // ───────── Button (dark CTA) ─────────
   static const Color buttonPrimary = Color(0xFF18191E);
@@ -25,7 +26,7 @@ class AppColors {
   static const Color textHint = Color(0xFF93979F);
   static const Color textDisabled = Color(0xFF8F8F8F);
   static const Color textOnDark = Color(0xFFFFFFFF);
-  static const Color textLink = Color(0xFF168CB2);
+  static const Color textLink = Color(0xFF4255E2);
 
   // ───────── Background & Surface ─────────
   static const Color background = Color(0xFFFFFFFF);
