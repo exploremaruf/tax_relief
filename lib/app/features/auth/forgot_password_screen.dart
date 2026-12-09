@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tax_relief/app/core/constants/app_colors.dart';
 import 'package:tax_relief/app/core/constants/image_strings.dart';
+import 'package:tax_relief/app/features/auth/enter_code_screen.dart';
 import 'package:tax_relief/app/shared/widgets/custom_header.dart';
 import 'package:tax_relief/app/shared/widgets/custom_text_field.dart';
 
@@ -65,23 +66,32 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 24,),
-              Text('Account recovery',style: TextStyle(
-                color: AppColors.primary,
-                fontSize: 10,
-                fontWeight: FontWeight.w800
-              ),),
-              SizedBox(height: 4,),
+              SizedBox(height: 24),
+              Text(
+                'Account recovery',
+                style: TextStyle(
+                  color: AppColors.primary,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              SizedBox(height: 4),
               CustomHeader(title: 'Forgot password?', size: 30),
-              SizedBox(height: 4,),
-              Text('Enter your email and we\'ll send you a 6-digit code.',style: TextStyle(
+              SizedBox(height: 4),
+              Text(
+                'Enter your email and we\'ll send you a 6-digit code.',
+                style: TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 14,
-                  fontWeight: FontWeight.w400
-              ),),
-              SizedBox(height: 38,),
-              CustomInputFields(label: 'Email Address', hinttext: 'tanzidaqwe@gmail.com'),
-              SizedBox(height: 24,),
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              SizedBox(height: 38),
+              CustomInputFields(
+                label: 'Email Address',
+                hinttext: 'tanzidaqwe@gmail.com',
+              ),
+              SizedBox(height: 24),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   fixedSize: const Size(380, 56),
@@ -89,6 +99,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   foregroundColor: AppColors.buttonText,
                 ),
                 onPressed: () {
+
+                  Get.to(EnterCodeScreen());
                 },
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -105,11 +117,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ],
                 ),
               ),
-
-
-
-
-
             ],
           ),
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tax_relief/app/core/constants/app_colors.dart';
 import 'package:tax_relief/app/core/constants/image_strings.dart';
+import 'package:tax_relief/app/features/auth/forgot_password_screen.dart';
 import 'package:tax_relief/app/features/auth/signup_view.dart';
 import 'package:tax_relief/app/shared/widgets/custom_text_field.dart';
 
@@ -65,7 +66,9 @@ class _LoginViewState extends State<LoginView> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      Get.to(ForgotPasswordScreen());
+                    },
                     child: Text(
                       'Forgot password?',
                       style: TextStyle(

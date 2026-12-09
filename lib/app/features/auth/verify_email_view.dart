@@ -4,6 +4,7 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:tax_relief/app/core/constants/app_colors.dart';
 import 'package:tax_relief/app/core/constants/image_strings.dart';
 import 'package:tax_relief/app/features/auth/signup_view.dart';
+import 'package:tax_relief/app/shared/widgets/custom_header.dart';
 import 'package:tax_relief/app/shared/widgets/custom_text_field.dart';
 
 class VerifyEmailView extends StatefulWidget {
@@ -91,13 +92,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                         ),
                       ),
                       SizedBox(height: 16),
-                      Text(
-                        'Check your inbox',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
+                      CustomHeader(title: 'Check your inbox', size: 22),
                       SizedBox(height: 16),
                       Text(
                         'We sent a 6-digit code to keira@example.com. Enter it below to activate your account.',
