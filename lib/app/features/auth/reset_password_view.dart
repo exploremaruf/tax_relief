@@ -3,17 +3,20 @@ import 'package:get/get.dart';
 import 'package:otp_resend_timer/otp_resend_timer.dart';
 import 'package:tax_relief/app/core/constants/app_colors.dart';
 import 'package:tax_relief/app/core/constants/image_strings.dart';
-import 'package:tax_relief/app/features/auth/widgets/custom_otp_fields.dart';
+import 'package:tax_relief/app/features/auth/login_view.dart';
+import 'package:tax_relief/app/features/auth/widgets/custom_otp_fields_widget.dart';
 import 'package:tax_relief/app/shared/widgets/custom_header.dart';
+import 'package:tax_relief/app/shared/widgets/custom_text_field.dart';
+import 'package:tax_relief/app/shared/widgets/password_change_dialog.dart';
 
-class EnterCodeScreen extends StatefulWidget {
+class ResetPasswordView extends StatefulWidget {
   const new({super.key});
 
   @override
-  State<EnterCodeScreen> createState() => _EnterCodeScreenState();
+  State<ResetPasswordView> createState() => _ResetPasswordViewState();
 }
 
-class _EnterCodeScreenState extends State<EnterCodeScreen> {
+class _ResetPasswordViewState extends State<ResetPasswordView> {
   final TextEditingController controller = TextEditingController();
   final otpcontroller = OtpResendTimerController(initialTime: 30);
 
@@ -79,10 +82,10 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
                 ),
               ),
               SizedBox(height: 4),
-              CustomHeader(title: 'Enter the code', size: 30),
+              CustomHeader(title: 'Reset Password', size: 30),
               SizedBox(height: 4),
               Text(
-                'We sent a 6-digit code to tanzidaqwe@gmail.com',
+                'Choose a new password you will remember.',
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 14,
@@ -90,32 +93,11 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
                 ),
               ),
               SizedBox(height: 38),
-              CustomOtpField(controller: controller),
-              SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  OtpResendTimer(
-                    controller: otpcontroller,
-                    autoStart: true,
-                    timerMessage: "Send code again ",
-                    readyMessage: "",
-                    resendMessageStyle: TextStyle(
-                      color: AppColors.primary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
-                    timerMessageStyle: TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                    ),
-                    onFinish: () {},
-                    onResendClicked: () {},
-                    onStart: () {},
-                  ),
-                ],
-              ),
+              CustomInputFields(
+                label: 'New Password', hinttext: 'Enter New Password',),
+              SizedBox(height: 24,),
+              CustomInputFields(label: 'Confirm Password',
+                  hinttext: 'Confirm you new password'),
 
               SizedBox(height: 24),
               ElevatedButton(
@@ -124,14 +106,21 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
                   backgroundColor: AppColors.buttonPrimary,
                   foregroundColor: AppColors.buttonText,
                 ),
-                onPressed: () {
-                  Get.to(EnterCodeScreen());
+                onPressed: () async {
+                  Get.dialog(
+                    PasswordChangedDialog(
+                      onBackToLogin: () {
+                        Get.offAll(() => LoginView());
+                      },
+                    ),
+                  );
                 },
+
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Verify Code',
+                      'Save Changes',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,

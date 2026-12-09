@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:otp_resend_timer/otp_resend_timer.dart';
 import 'package:tax_relief/app/core/constants/app_colors.dart';
 import 'package:tax_relief/app/core/constants/image_strings.dart';
-import 'package:tax_relief/app/features/auth/enter_code_screen.dart';
+import 'package:tax_relief/app/features/auth/reset_password_view.dart';
+import 'package:tax_relief/app/features/auth/widgets/custom_otp_fields_widget.dart';
 import 'package:tax_relief/app/shared/widgets/custom_header.dart';
-import 'package:tax_relief/app/shared/widgets/custom_text_field.dart';
 
-class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({super.key});
+class EnterCodeScreen extends StatefulWidget {
+  const new({super.key});
 
   @override
-  State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+  State<EnterCodeScreen> createState() => _EnterCodeScreenState();
 }
 
-class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+class _EnterCodeScreenState extends State<EnterCodeScreen> {
+  final TextEditingController controller = TextEditingController();
+  final otpcontroller = OtpResendTimerController(initialTime: 30);
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -76,10 +80,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
               ),
               SizedBox(height: 4),
-              CustomHeader(title: 'Forgot password?', size: 30),
+              CustomHeader(title: 'Enter the code', size: 30),
               SizedBox(height: 4),
               Text(
-                'Enter your email and we\'ll send you a 6-digit code.',
+                'We sent a 6-digit code to tanzidaqwe@gmail.com',
                 style: TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 14,
@@ -87,10 +91,33 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
               ),
               SizedBox(height: 38),
-              CustomInputFields(
-                label: 'Email Address',
-                hinttext: 'tanzidaqwe@gmail.com',
+              CustomOtpField(controller: controller),
+              SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  OtpResendTimer(
+                    controller: otpcontroller,
+                    autoStart: true,
+                    timerMessage: "Send code again ",
+                    readyMessage: "",
+                    resendMessageStyle: TextStyle(
+                      color: AppColors.primary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    timerMessageStyle: TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    onFinish: () {},
+                    onResendClicked: () {},
+                    onStart: () {},
+                  ),
+                ],
               ),
+
               SizedBox(height: 24),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -99,14 +126,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   foregroundColor: AppColors.buttonText,
                 ),
                 onPressed: () {
-
-                  Get.to(EnterCodeScreen());
+                  Get.to(ResetPasswordView());
                 },
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Send Code',
+                      'Verify Code',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,

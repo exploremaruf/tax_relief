@@ -288,6 +288,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "9.6.4"
+  otp_resend_timer:
+    dependency: "direct main"
+    description:
+      name: otp_resend_timer
+      sha256: fc0197fbc07a38e49a5b0f2c10eb64f8aa399acb80cb9e25be78ef04da982747
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   package_config:
     dependency: transitive
     description:
