@@ -46,6 +46,17 @@ class AppColors {
   static const Color success = Color(0xFF2E9E6B);
   static const Color warning = Color(0xFFF5A623);
 
+  // ───────── Accents & Neutrals ─────────
+  static const Color transparent = Color(0x00000000);
+  static const Color shadow = Color(0x14042029);
+  static const Color crownGoldLight = Color(0xFFFFE082);
+  static const Color crownGold = Color(0xFFF5B731);
+  static const Color crownGoldDark = Color(0xFFC88212);
+  static const Color avatarBg = Color(0xFFD6EEF5);
+  static const Color thumbnailWarmBg = Color(0xFFF3ECE4);
+  static const Color thumbnailWarmAccent = Color(0xFF8C6D4F);
+  static const Color thumbnailWarmDeep = Color(0xFF4B382A);
+
   // ───────── Gradients ─────────
   static const LinearGradient skyGradient = LinearGradient(
     begin: Alignment.topCenter,
