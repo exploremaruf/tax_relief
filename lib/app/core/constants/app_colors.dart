@@ -44,7 +44,11 @@ class AppColors {
   static const Color errorSoft = Color(0xFFFFF7F7);
   static const Color error = Color(0xFFE53935);
   static const Color success = Color(0xFF2E9E6B);
+  static const Color successSurface = Color(0xFFE7F7EF);
   static const Color warning = Color(0xFFF5A623);
+  static const Color warningSurface = Color(0xFFFEF6E4);
+  static const Color purple = Color(0xFF7C3AED);
+  static const Color purpleSurface = Color(0xFFF3ECFF);
 
   // ───────── Accents & Neutrals ─────────
   static const Color transparent = Color(0x00000000);

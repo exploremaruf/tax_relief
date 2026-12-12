@@ -4,6 +4,7 @@ import 'package:tax_relief/app/core/constants/app_colors.dart';
 import 'package:tax_relief/app/core/constants/image_strings.dart';
 import 'package:tax_relief/app/features/auth/forgot_password_view.dart';
 import 'package:tax_relief/app/features/auth/signup_view.dart';
+import 'package:tax_relief/app/features/home/views/home_view.dart';
 import 'package:tax_relief/app/shared/widgets/custom_text_field.dart';
 
 class LoginView extends StatefulWidget {
@@ -88,7 +89,7 @@ class _LoginViewState extends State<LoginView> {
                   foregroundColor: AppColors.buttonText,
                 ),
                 onPressed: () {
-                  Get.off(SignUpView());
+                  Get.off(HomeView());
                 },
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,

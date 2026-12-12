@@ -1,11 +1,14 @@
+import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tax_relief/app/core/constants/app_colors.dart';
-import 'package:tax_relief/app/core/constants/image_strings.dart';
+import 'package:tax_relief/app/features/home/views/notification_view.dart';
 import 'package:tax_relief/app/features/home/widgets/ask_question_section.dart';
 import 'package:tax_relief/app/features/home/widgets/free_trial_card.dart';
 import 'package:tax_relief/app/features/home/widgets/recent_activity_tile.dart';
 import 'package:tax_relief/app/features/home/widgets/tax_resource_card.dart';
 import 'package:tax_relief/app/shared/widgets/custom_bottom_nav.dart';
+import 'package:tax_relief/app/shared/widgets/custom_filter_chips.dart';
+import 'package:tax_relief/app/shared/widgets/sky_background.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -70,43 +73,10 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       backgroundColor: AppColors.background,
       extendBody: true,
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: const AssetImage(AppImages.onboadringBg),
-                  fit: BoxFit.cover,
-                  alignment: Alignment.topCenter,
-                  colorFilter: ColorFilter.mode(
-                    AppColors.background.withValues(alpha: 0.12),
-                    BlendMode.lighten,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Positioned.fill(
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      AppColors.primaryLight.withValues(alpha: 0.14),
-                      AppColors.transparent,
-                      AppColors.backgroundSoft.withValues(alpha: 0.85),
-                      AppColors.background,
-                    ],
-                    stops: const [0.0, 0.2, 0.56, 0.82],
-                  ),
-                ),
-              ),
-            ),
-          ),
-          SingleChildScrollView(
+      body: SkyBackground(
+        child: Stack(
+          children: [
+            SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
               horizontalPadding,
               0,
@@ -166,20 +136,21 @@ class _HomeViewState extends State<HomeView> {
               ),
             ),
           ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: CustomBottomNav(
-              currentIndex: _currentNavIndex,
-              onTap: (index) {
-                setState(() {
-                  _currentNavIndex = index;
-                });
-              },
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: CustomBottomNav(
+                currentIndex: _currentNavIndex,
+                onTap: (index) {
+                  setState(() {
+                    _currentNavIndex = index;
+                  });
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -254,7 +225,9 @@ class _HomeViewState extends State<HomeView> {
             color: AppColors.transparent,
             borderRadius: BorderRadius.circular(24),
             child: InkWell(
-              onTap: () {},
+              onTap: () {
+                Get.to(NotificationView());
+              },
               borderRadius: BorderRadius.circular(24),
               child: const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 14, vertical: 9),
@@ -322,50 +295,14 @@ class _HomeViewState extends State<HomeView> {
   }
 
   Widget _buildCategoryChips() {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: Row(
-        children: [
-          for (var i = 0; i < _resourceCategories.length; i++) ...[
-            GestureDetector(
-              onTap: () {
-                setState(() {
-                  _selectedCategoryIndex = i;
-                });
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: _selectedCategoryIndex == i
-                      ? AppColors.buttonPrimary
-                      : AppColors.surface,
-                  borderRadius: BorderRadius.circular(22),
-                  border: _selectedCategoryIndex == i
-                      ? null
-                      : Border.all(color: AppColors.border),
-                ),
-                child: Text(
-                  _resourceCategories[i],
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: _selectedCategoryIndex == i
-                        ? FontWeight.w600
-                        : FontWeight.w500,
-                    color: _selectedCategoryIndex == i
-                        ? AppColors.textOnDark
-                        : AppColors.textSecondary,
-                  ),
-                ),
-              ),
-            ),
-            if (i != _resourceCategories.length - 1) const SizedBox(width: 8),
-          ],
-        ],
-      ),
+    return CustomFilterChips(
+      items: _resourceCategories,
+      selectedIndex: _selectedCategoryIndex,
+      onSelected: (index) {
+        setState(() {
+          _selectedCategoryIndex = index;
+        });
+      },
     );
   }
 }
